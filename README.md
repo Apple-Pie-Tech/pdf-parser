@@ -1,5 +1,18 @@
 # pdf-parser
 
+> **Archived (2026-11-29).** This tool targeted Qdrant and Azure OpenAI, both retired, and
+> wrote chunks under a shared `user_id=pdf-parser`. PDF import now lives in
+> [data-ingestion](https://github.com/Apple-Pie-Tech/data-ingestion) as the operator-only
+> `import-pdf` command (ADR-0011): it writes into one existing user's private index through the
+> same pipeline as `POST /ingest`, tags chunks `source=pdf-import` with the operator and file
+> hash, and queues one topic run:
+>
+> ```bash
+> uv run --frozen --group import import-pdf --stack dev --user <uuid> book.pdf
+> ```
+>
+> See "Admin PDF import" in data-ingestion's README. Nothing here is maintained.
+
 Simple PDF-to-text parser built on top of [Docling](https://github.com/docling-project/docling).
 
 ## What it does
